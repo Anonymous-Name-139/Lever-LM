@@ -100,6 +100,11 @@ class FlamingoInterface(LVLMInterface):
             str: Concatenated prompt string.
         """
         prompt = self.instruction
+        
+        # Handle empty data_sample_list
+        if len(data_sample_list) == 0:
+            return prompt
+        
         ice_data_sample_list = data_sample_list[:-1]
         query_data_sample = data_sample_list[-1]
 

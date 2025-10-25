@@ -2,6 +2,7 @@ import os
 
 import datasets
 from datasets import DatasetDict, load_dataset
+import json
 
 from lever_lm.dataset_module import CocoDataset
 
@@ -73,9 +74,22 @@ def load_vqav2_ds(
             "train": train_path,
             "validation": val_path,
         }
-        ds = load_dataset(
-            "json", data_files=data_files, field="annotations", split=split
-        )
+        
+        # 使用标准库 json 直接读取文件，避免 datasets 缓存问题
+        datasets_dict = {}
+        for split_name, file_path in data_files.items():
+            with open(file_path, 'r') as f:
+                data = json.load(f)
+            # 提取 "annotations" 字段
+            annotations = data if isinstance(data, list) else data.get("annotations", data)
+            datasets_dict[split_name] = datasets.Dataset.from_list(annotations)
+        
+        ds = DatasetDict(datasets_dict)
+        
+        # 如果指定了 split，则返回该 split
+        if split is not None:
+            ds = ds[split]
+        
         ds = ds.sort("question_id")
 
         def train_trans(x, idx):

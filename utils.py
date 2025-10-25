@@ -286,7 +286,7 @@ def get_lever_lm_path(cfg):
 
 def init_lever_lm(cfg, lever_lm_path):
     lever_lm = hydra.utils.instantiate(cfg.train.lever_lm)
-    state_dict = torch.load(lever_lm_path)["state_dict"]
+    state_dict = torch.load(lever_lm_path, map_location='cuda', weights_only=False)["state_dict"]
     state_dict = {k.replace("lever_lm.", ""): v for k, v in state_dict.items()}
     lever_lm.load_state_dict(state_dict)
     processor = AutoProcessor.from_pretrained(cfg.train.lever_lm.clip_name)

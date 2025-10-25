@@ -103,8 +103,6 @@ class ICLInferecer:
             prompt_len = int(data["attention_mask"].shape[1])
             outputs = self.interface.generate(
                 **data,
-                eos_token_id=self.interface.tokenizer.eos_token_id,
-                pad_token_id=self.interface.tokenizer.pad_token_id,
                 **self.generation_kwargs,
             )
             outputs = outputs.tolist()
@@ -201,8 +199,6 @@ class ICLInferecer:
             prompt_len = int(data["attention_mask"].shape[1])
             outputs = self.interface.generate(
                 **data,
-                eos_token_id=self.interface.tokenizer.eos_token_id,
-                pad_token_id=self.interface.tokenizer.pad_token_id,
                 **self.generation_kwargs,
             )
             outputs = outputs.tolist()

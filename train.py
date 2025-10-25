@@ -145,7 +145,7 @@ def main(cfg: DictConfig):
         callbacks=[
             LearningRateMonitor(),
             RichModelSummary(max_depth=2),
-            RichProgressBar(),
+            # RichProgressBar(),  # Disabled due to compatibility issue
             tl_model_cpk_callback,
             vl_model_cpk_callback,
         ],

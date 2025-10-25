@@ -65,7 +65,7 @@ unzip v2_Questions_Val_mscoco.zip
 
 
 # for preprepare the dataset.
-python open_mmicl/dataset_module/preprocess/vqav2_hf.py --root_path /path/to/vqav2/
+python lever_lm/dataset_module/preprocess/vqav2_hf.py --root_path /mnt/share/yiyun/Projects/VLM/Lever-Plus/datasets/vqav2
 ```
 下载完之后，在`.env`中设置`VQAV2_PATH`环境变量。
 
@@ -80,7 +80,7 @@ python open_mmicl/dataset_module/preprocess/vqav2_hf.py --root_path /path/to/vqa
 bash scripts/generate_data.sh caption coco2017 "[0,1,2,3]" 
 
 # for vqav2
-bash scripts/generate_data.sh vqa vqav2_local "[0,1,2,3]"
+bash scripts/generate_data.sh vqa vqav2_local "[7]"
 # We support vqav2 dataset of hf. It will download the dataset automatically.
 bash scripts/generate_data.sh vqa vqav2_online "[0,1,2,3]"
 ```
